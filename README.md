@@ -25,7 +25,7 @@ An advanced, production-ready AI assistant application featuring multi-agent arc
 | **Agent Orchestration** | LangChain |
 | **RAG Pipeline** | Custom Document Retrieval System |
 | **Authentication** | JSON Web Tokens (JWT) |
-| **Localization** | Custom i18n Module (English/Urdu) |
+| **Bilingual RAG** | Bilingual Vector Database (English/Urdu) with RAG-based content retrieval |
 | **Text-to-Speech** | Integrated TTS Engine |
 | **Frontend** | HTML, CSS, JavaScript (Jinja2 Templates) |
 | **Testing** | Pytest |
