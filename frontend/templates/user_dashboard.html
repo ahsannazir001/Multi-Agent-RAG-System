@@ -1,0 +1,137 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="row g-4">
+    <div class="col-lg-4">
+        <div class="card shadow p-4 h-100">
+            <h3 class="mb-1">{{ user.name }}</h3>
+            <p class="text-muted mb-3">{{ user.email }}</p>
+            <div class="mb-2 fw-bold">Current Preparation Progress</div>
+            <div class="progress mb-2" style="height: 12px;">
+                <div class="progress-bar" style="width: {{ progress_percent }}%;"></div>
+            </div>
+            <p class="mb-0">{{ completed_days|length }} study day{% if completed_days|length != 1 %}s{% endif %} completed</p>
+            <p class="text-muted small mb-0">{{ focus_area }}: {{ completed_days|length }} day{% if completed_days|length != 1 %}s{% endif %} completed</p>
+            <a href="/" class="btn btn-primary w-100 mt-3">Continue Study</a>
+        </div>
+    </div>
+
+    <div class="col-lg-8">
+        <div class="row g-3">
+            <div class="col-md-4">
+                <div class="card shadow-sm p-3 text-center">
+                    <div class="text-muted small">Last Quiz Score</div>
+                    <div class="fs-3 fw-bold">{{ analytics.get('last_score', 0) }} / {{ analytics.get('last_total', 0) }}</div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card shadow-sm p-3 text-center">
+                    <div class="text-muted small">Accuracy</div>
+                    <div class="fs-3 fw-bold">{{ analytics.get('accuracy', 0) }}%</div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card shadow-sm p-3 text-center">
+                    <div class="text-muted small">Grand Quiz</div>
+                    <div class="fs-3 fw-bold">
+                        {% if grand_quiz %}{{ grand_quiz.score }} / {{ grand_quiz.total }}{% else %}0 / 0{% endif %}
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="card shadow p-4 mt-4">
+            <h4>Learning Recommendations</h4>
+            {% if recommendations %}
+                <ul class="mb-0">
+                    {% for item in recommendations %}
+                    <li>{{ item }}</li>
+                    {% endfor %}
+                </ul>
+            {% else %}
+                <p class="text-muted mb-0">Attempt quizzes to unlock recommendations.</p>
+            {% endif %}
+        </div>
+    </div>
+</div>
+
+<div class="row g-4 mt-1">
+    <div class="col-md-6">
+        <div class="card shadow p-4 h-100">
+            <h4>Weak Areas</h4>
+            {% if weak_areas %}
+                {% for topic, count in weak_areas.items() %}
+                <div class="d-flex justify-content-between border-bottom py-2">
+                    <span>{{ topic }}</span>
+                    <strong>{{ count }}</strong>
+                </div>
+                {% endfor %}
+            {% else %}
+                <p class="text-muted mb-0">No weak areas recorded yet.</p>
+            {% endif %}
+        </div>
+    </div>
+    <div class="col-md-6">
+        <div class="card shadow p-4 h-100">
+            <h4>Strong Areas</h4>
+            {% if strong_areas %}
+                {% for topic, count in strong_areas.items() %}
+                <div class="d-flex justify-content-between border-bottom py-2">
+                    <span>{{ topic }}</span>
+                    <strong>{{ count }}</strong>
+                </div>
+                {% endfor %}
+            {% else %}
+                <p class="text-muted mb-0">Strong areas will appear after correct quiz answers.</p>
+            {% endif %}
+        </div>
+    </div>
+</div>
+
+<div class="row g-4 mt-1">
+    <div class="col-lg-6">
+        <div class="card shadow p-4 h-100">
+            <h4>Recent Quiz Attempts</h4>
+            {% if quiz_attempts %}
+                {% for attempt in quiz_attempts %}
+                <div class="border-bottom py-2">
+                    <div class="fw-bold">{{ attempt.topic }}</div>
+                    <div class="small text-muted">{{ attempt.quiz_type }} quiz - {{ attempt.score }}/{{ attempt.total }} - {{ attempt.created_at }}</div>
+                </div>
+                {% endfor %}
+            {% else %}
+                <p class="text-muted mb-0">No quiz attempts yet.</p>
+            {% endif %}
+        </div>
+    </div>
+    <div class="col-lg-6">
+        <div class="card shadow p-4 h-100">
+            <h4>Recent Activity</h4>
+            {% if recent_activity %}
+                {% for item in recent_activity %}
+                <div class="border-bottom py-2">
+                    <div class="fw-bold">{{ item.activity_type.replace('_', ' ').title() }}</div>
+                    <div class="small text-muted">{{ item.detail }} - {{ item.created_at }}</div>
+                </div>
+                {% endfor %}
+            {% else %}
+                <p class="text-muted mb-0">No activity yet.</p>
+            {% endif %}
+        </div>
+    </div>
+</div>
+
+<div class="card shadow p-4 mt-4">
+    <h4>AI Tutor History</h4>
+    {% if ai_history %}
+        {% for chat in ai_history %}
+        <div class="border-bottom py-2">
+            <div><strong>Q:</strong> {{ chat.message }}</div>
+            <div class="text-muted"><strong>A:</strong> {{ chat.response[:240] }}{% if chat.response|length > 240 %}...{% endif %}</div>
+        </div>
+        {% endfor %}
+    {% else %}
+        <p class="text-muted mb-0">AI tutor history will appear here.</p>
+    {% endif %}
+</div>
+{% endblock %}

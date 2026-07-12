@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-6 col-lg-5">
+        <div class="card shadow p-4">
+            <h3 class="text-center mb-3">Create Account</h3>
+            <p class="text-muted text-center">Save plans, quiz history, analytics, and AI tutor chats.</p>
+
+            {% if error %}
+            <div class="alert alert-danger">{{ error }}</div>
+            {% endif %}
+
+            <form method="post">
+                <div class="mb-3">
+                    <label class="form-label fw-bold">Name</label>
+                    <input type="text" name="name" class="form-control" value="{{ name|default('') }}" minlength="2" required>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label fw-bold">Email address</label>
+                    <input type="email" name="email" class="form-control" value="{{ email|default('') }}" required>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label fw-bold">Password</label>
+                    <input type="password" name="password" class="form-control" minlength="8" required>
+                    <small class="text-muted">Use at least 8 characters.</small>
+                </div>
+                <button type="submit" class="btn btn-primary w-100">Register</button>
+            </form>
+
+            <div class="d-grid gap-2 mt-3">
+                <a href="/continue-guest" class="btn btn-outline-secondary">Continue as Guest</a>
+                <a href="/login" class="btn btn-link">Already have an account?</a>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

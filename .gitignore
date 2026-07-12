@@ -1,0 +1,68 @@
+# =========================================================
+# SENSITIVE & ENVIRONMENT FILES (Must Never Upload)
+# =========================================================
+.env
+*.env
+.env.*
+
+# =========================================================
+# IP PROTECTION: Core AI/Business Logic (Do Not Share)
+# =========================================================
+backend/agents/
+backend/rag/
+backend/llm/
+backend/langchain/
+backend/services/
+backend/routes/
+backend/prompts.py
+backend/ai_utils.py
+backend/gemini_client.py
+backend/auth_store.py
+backend/main.py
+backend/app.py
+backend/i18n.py
+
+# =========================================================
+# LOCAL DATA & DATABASES (Not for Public)
+# =========================================================
+backend/data/
+backend/data_ur/
+backend/config/
+
+# =========================================================
+# DEPENDENCIES (User Requested)
+# =========================================================
+requirements.txt
+
+# =========================================================
+# PYTHON TEMPORARY FILES
+# =========================================================
+__pycache__/
+.pytest_cache/
+*.pyc
+*.pyo
+*.pyd
+
+# =========================================================
+# LOGS & TEMP FILES
+# =========================================================
+*.log
+server.err.log
+server.out.log
+server.run.log
+*.mp3
+
+# =========================================================
+# EDITOR & SYSTEM FILES
+# =========================================================
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# =========================================================
+# FRONTEND STATIC FILES (Core UI Logic)
+# =========================================================
+frontend/static/js/
+frontend/static/css/

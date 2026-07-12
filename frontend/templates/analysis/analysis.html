@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><link rel="stylesheet" href="{{ url_for('static', filename='css/analysis.css') }}">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Performance Dashboard v3.0</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+</head>
+<body class="p-4 md:p-8">
+<div class="dashboard-card p-8 mb-8 text-center  bg-gradient-to-r from-blue-500 via-indigo-500 to-purple-500 text-white relative overflow-hidden">
+
+            <!-- Decorative Circle -->
+            <div class="absolute -top-10 -right-10 w-40 h-40 bg-white opacity-5 rounded-full"></div>
+
+            <!-- Icon -->
+        
+            <!-- Title -->
+            <h1 class="text-3xl font-bold mb-2 tracking-wide">
+                   Performance Analysis
+            </h1>
+
+            <!-- Subtitle -->
+           <p class="text-sm opacity-90 max-w-xl mx-auto leading-relaxed">
+                Apna final result aur weak areas ka detailed analysis yahan dekhein.
+            </p>
+
+        </div>
+
+   <!-- 2. Error Notice (DYNAMIC) -->
+        {% if total == 0 %}
+        <div class="bg-white rounded-2xl p-6 max-w-2xl mx-auto mb-6 shadow border border-red-200 text-center">
+
+            <div class="text-3xl mb-2">⚠️</div>
+
+            <h3 class="text-red-600 font-bold text-lg mb-2">
+                Notice!
+            </h3>
+
+            <p class="text-gray-700 font-medium">
+                You haven't taken the grand quiz. Please take the quiz first.
+            </p>
+
+        </div>
+        {% endif %}
+
+    <!-- 3. Main Dashboard -->
+    <div id="main-dashboard" class="max-w-5xl mx-auto">
+        <!-- Header Actions -->
+        <header class="mb-8 flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
+            <div>
+                <h1 class="text-2xl font-bold text-gray-800 flex items-center gap-2">
+                    Performance Dashboard
+                </h1>
+                <p class="text-gray-600">Day-wise analysis aur Grand Quiz report.</p>
+            </div>
+            <div class="flex gap-3 no-print">
+                <button onclick="window.print()" class="flex items-center gap-2 bg-white border border-gray-300 px-4 py-2 rounded-lg text-sm font-medium hover:bg-gray-50 transition-all shadow-sm">
+                    📥 Download PDF Report
+                </button>
+                <a href="/" class="text-sm text-gray-500 hover:text-blue-600 px-2 underline">Restart</a>
+            </div>
+        </header>
+
+        <!-- Top Metrics Row -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8">
+            <!-- Score Card -->
+            <div class="dashboard-card p-6 flex flex-col items-center justify-center bg-gradient-to-br from-white to-blue-50">
+                <p class="text-xs font-bold text-blue-500 uppercase tracking-widest mb-2">Grand Quiz Result</p>
+                <p class="text-5xl font-black text-gray-800" id="score-val">0/100</p>
+                <p class="text-sm text-gray-400 mt-2">Final Attempt Score</p>
+            </div>
+
+            <!-- Accuracy Card -->
+            <div class="dashboard-card p-6 flex flex-col items-center justify-center bg-gray-50">
+                <p class="text-xs font-bold text-gray-400 uppercase tracking-widest mb-2">Accuracy Rate</p>
+                <p class="text-5xl font-black text-blue-600" id="accuracy-val">0%</p>
+                <p class="text-sm text-gray-400 mt-2">Correct Response Ratio</p>
+            </div>
+        </div>
+
+        <!-- Analysis Sections -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-8 mb-12">
+            <!-- Strength Section -->
+            <div class="space-y-4">
+                <h3 class="font-bold text-gray-800 text-lg flex items-center gap-2">
+                    Strong Performance
+                </h3>
+                <div id="strength-container" class="space-y-3">
+                    <!-- Cards via JS -->
+                </div>
+            </div>
+
+            <!-- Weakness Section (With Study Again Links) -->
+            <div class="space-y-4">
+                <h3 class="font-bold text-red-600 text-lg flex items-center gap-2">
+                    Study Again (Weak Days)
+                </h3>
+                <div id="weakness-container" class="space-y-3">
+                    <!-- Cards via JS -->
+                </div>
+            </div>
+        </div>
+
+        <!-- Smart Recommendation -->
+        <div class="dashboard-card p-8 bg-blue-900 text-white shadow-xl overflow-hidden relative">
+            <div class="relative z-10">
+                <h4 class="text-blue-300 font-bold uppercase tracking-widest text-xs mb-2">System Insight</h4>
+                <p class="text-xl font-light italic leading-relaxed" id="recommendation-text">Analyzing performance patterns...</p>
+            </div>
+            <!-- Decorative circle -->
+            <div class="absolute -right-10 -bottom-10 w-40 h-40 bg-blue-800 rounded-full opacity-50"></div>
+        </div>
+
+        <footer class="mt-12 text-center text-gray-400 text-xs py-8 border-t">
+            Dashboard Pro | Student Success Tracker | Generated on <span id="current-date"></span>
+        </footer>
+    </div>
+
+    <!-- SAME FILE — ONLY FIXES APPLIED -->
+
+<script id="analysis-data" type="application/json">
+{
+  "score": {{ score | default(0) | tojson }},
+  "totalMarks": {{ total | default(0) | tojson }},
+  "weakTopics": {{ weak_topics | tojson | safe }},
+  "dayStats": {{ day_performance | default([]) | tojson | safe }},
+  "dailyPerformance": {{ plan_days | tojson | safe }}
+}
+</script>
+<script src="{{ url_for('static', filename='js/analysis.js') }}?v=attempted-day-analysis-2"></script>
+</body>
+</html>
